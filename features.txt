@@ -1,0 +1,117 @@
+**Resifund MVP: Comprehensive Functionalities List**
+
+**I. User Management & Onboarding (Authentication & Profile)**
+1.  **User Registration:** Ability for new users to sign up using:
+    * Email and Password
+    * Google Account
+    * Apple Account
+2.  **User Login:** Ability for existing users to log in using the same authentication methods.
+3.  **Two-Factor Authentication (2FA):** Implementation of 2FA for enhanced user account security (e.g., via SMS or authenticator app, integrated with Firebase Auth).
+4.  **Optional Personal Goal Input:** After successful signup/first-time login, users can optionally input a personal climate/investment goal (e.g., "Reduce 1 ton of CO₂/year"). This goal is stored in their user profile.
+5.  **Authentication Redirection:** Upon successful login, users are seamlessly redirected to their personalized Home Dashboard.
+
+**II. Home Dashboard (User's Command Center)**
+6.  **Protected Access:** The dashboard is a protected route, only accessible to authenticated users; unauthenticated users are redirected to login.
+7.  **Total Portfolio Value Display:** Prominent display of the user's total monetary value invested across all projects.
+8.  **Key Impact Statistics Display:** At-a-glance visualization of the user's aggregated environmental and social impact:
+    * Total CO₂ Saved
+    * Total Jobs Supported
+    * Total Water Saved
+    * Total Green Area Added
+9.  **Monthly ROI/Earnings Overview:** Summary of the user's projected or actual financial returns.
+10. **Active Projects Section:** A dedicated area listing or showcasing projects the user has invested in.
+11. **Call-to-Action Buttons:**
+    * "Invest More" button: Links to the Browse Projects (Marketplace) page.
+    * "Impact Tracker" button: Links to the detailed Impact Dashboard.
+12. **Latest Project Updates/News Feed:** A section displaying general platform news or updates relevant to projects.
+
+**III. Project Discovery & Detail (Marketplace)**
+13. **Browse Projects Page:** A dedicated page displaying available investment opportunities.
+14. **Dynamic Project Listing:** Displays individual project cards with key information.
+15. **Project Card Details:** Each card shows:
+    * Thumbnail Image
+    * Projected ROI
+    * CO₂ Reduction potential
+    * Current Status (e.g., "Funding," "Live," "Completed")
+    * Time Left to Fund
+    * Visual Badges (e.g., "High Impact," "Verified Green," "Community Owned")
+16. **Advanced Filtering System:** Users can filter projects by:
+    * Category (Solar, Water, Urban Cooling, Housing)
+    * Location (Global, Local, or specific regions)
+    * Impact Type (CO₂, Jobs, Green Space)
+    * ROI (e.g., ranges from Low Risk to High Return)
+17. **Link to Project Detail View:** Clicking a project card navigates to its dedicated detail page.
+
+**IV. Project Detail View (In-Depth Information)**
+18. **Dynamic Project Data Display:** Shows comprehensive details for the selected project.
+19. **Key Project Metrics:** Displays detailed values for:
+    * ROI%
+    * CO₂ Saved/Year
+    * Jobs Created
+    * Water Saved
+    * Green Area
+20. **Visual Media Gallery:** Section for project images and videos (using placeholders for MVP).
+21. **Project Milestones/Progress Bar:** Visual representation of construction progress or key project milestones.
+22. **Financial Details:** Information on:
+    * Funding Goal
+    * Revenue Sources
+    * Payouts structure
+23. **"Invest Now" Button:** A prominent call-to-action to initiate the investment flow for that specific project.
+
+**V. Investment Flow (Seamless Contribution)**
+24. **3-Step Investment Process:**
+    * **Step 1: Select Amount:** User inputs desired investment amount (minimum $10+); displays estimated ROI and CO₂ saved dynamically.
+    * **Step 2: Confirm Details/Payment:** Summary of the investment before final submission (payment gateway integration is placeholder/simulated for MVP).
+    * **Step 3: Impact Receipt:** Displays a confirmation receipt with investment details and shareable impact stats upon successful "investment."
+25. **Redirection to Portfolio:** After completing an investment, the user is redirected to their Portfolio & ROI Tracker.
+
+**VI. Portfolio & ROI Tracker (Personal Performance)**
+26. **User-Specific Investment Dashboard:** Displays overall investment performance stats.
+27. **Financial Summary:** Shows:
+    * Total Amount Invested
+    * Total Amount Earned (Returns)
+    * Total CO₂ Offset (redundant with Impact Dashboard, but useful here for direct connection to investments)
+28. **Detailed Project Investment List:** A list of all projects the user has invested in, showing:
+    * Individual Earnings
+    * Individual ROI
+    * Current Project Status
+29. **"Withdraw" Button:** A placeholder button for future fund withdrawal functionality (no live logic in MVP).
+
+**VII. Impact Dashboard (Environmental & Social Footprint)**
+30. **Graphical Impact Visualization:** Visually appealing charts and prominent figures for:
+    * Total CO₂ Saved (aggregated from all investments)
+    * Total Jobs Supported
+    * Total Green Area Added
+    * Total Water Saved
+31. **Gamification Elements:** "Badges Earned" section to recognize user contributions.
+32. **Advanced Metrics (Future/Simplified for MVP):** Placeholder or simplified display for:
+    * ESG Score (Environmental, Social, Governance)
+    * Project Monetization Statistics
+
+**VIII. Backend & Database (Powered by Firebase)**
+33. **Cloud Firestore Database:** Robust NoSQL database setup for all application data:
+    * `users` collection (user profiles, personal goals, linked investments)
+    * `projects` collection (all project details, funding status)
+    * `investments` collection (user-to-project investment records, amount, estimated impact, status)
+    * `admin` or `system` collections (for managing project data, etc.)
+34. **Firebase Cloud Functions for Serverless Logic:**
+    * **Simulated Smart Contract Logic:** Implement backend logic to mimic ERC-20 token behavior for micro-investments:
+        * Tracking fractional ownership (simulated).
+        * Calculating simulated payouts.
+        * Automatically updating project funding progress and status.
+    * **Resilience Scoring Engine Logic:** Initial placeholder or simplified logic for scoring projects based on climate, community, and cost data.
+    * **API Development:** Secure and efficient APIs (HTTP-triggered Cloud Functions) to serve data to the Next.js frontend where direct client-to-Firestore is not ideal.
+    * **Database Triggers:** Functions that respond to Firestore changes (e.g., update user's total portfolio when a new investment is made).
+35. **Firebase Hosting:** To host and serve the Next.js frontend application.
+36. **Real-time Reporting:** Backend capabilities to support real-time updates for dashboards and project progress.
+
+**IX. Core Technical & Design Principles**
+37. **Modern Frontend Stack:** Next.js (React) for a fast, scalable, and SEO-friendly single-page application experience.
+38. **Consistent Visual Design:** Strict adherence to the defined color palette across all pages (Primary Green `#13442F`, Secondary Blue `#1b4b7b`, Tertiary Off-White `#FAF9F7`, plus accents and status colors).
+39. **Clean Typography:** Use of consistent sans-serif fonts with appropriate weights and contrast.
+40. **Reusable UI Components:** Development of modular React components for efficient and consistent UI building.
+41. **User Experience Focus:** Emphasis on trust, transparency, visual impact, and intuitive one-tap/three-step user flows.
+42. **Responsiveness:** All UI components and layouts are fully responsive across desktop, tablet, and mobile devices.
+43. **Basic Error Handling & Loading States:** Implementation of user-friendly messages for errors and clear loading indicators.
+
+---

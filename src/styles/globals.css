@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Vibrant Color Theme - Light */
+    --background: 210 40% 98%; /* Near white */
+    --foreground: 222 47% 11%; /* Near black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 250 95% 65%; /* Vibrant Purple */
+    --primary-foreground: 210 40% 98%; /* Light text on primary */
+
+    --secondary: 190 95% 45%; /* Vibrant Cyan/Turquoise */
+    --secondary-foreground: 210 40% 98%; /* Light text on secondary */
+
+    --accent: 130 95% 55%; /* Vibrant Green */
+    --accent-foreground: 222 47% 11%; /* Dark text on accent */
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%; /* Medium-dark grey */
+
+    --destructive: 0 84.2% 60.2%; /* Vibrant Red */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222 47% 31%; /* Darker foreground shade */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Resifund Nature-Inspired Theme - Dark (Improved Vibrancy to match Light) */
+    --background: 233 16% 10%; /* Dark Slate background */
+    --foreground: 30 25% 96%; /* Off-white text */
+
+    --card: 233 16% 15%; /* Slightly lighter than background for depth */
+    --card-foreground: 30 25% 96%;
+
+    --popover: 233 16% 10%; /* Matches background for cohesion */
+    --popover-foreground: 30 25% 96%;
+
+    --primary: 156 75% 70%; /* Significantly increased saturation (from 45%) for a vibrant green, lightness adjusted */
+    --primary-foreground: 156 58% 10%; /* Dark text for contrast on vibrant primary */
+
+    --secondary: 208 75% 68%; /* Significantly increased saturation (from 55%) for a vibrant blue, lightness adjusted */
+    --secondary-foreground: 208 63% 10%; /* Dark text for contrast on vibrant secondary */
+
+    --accent: 108 70% 58%; /* Significantly increased saturation (from 38%) for a vibrant green accent, lightness adjusted */
+    --accent-foreground: 156 58% 10%; /* Dark text for contrast on vibrant accent */
+
+    --muted: 233 16% 25%; /* Remains a darker background for muted elements */
+    --muted-foreground: 233 10% 65%; /* Muted text, good contrast on dark muted background */
+
+    --destructive: 0 62.8% 30.6%; /* Remains a clear warning color */
+    --destructive-foreground: 0 0% 98%; /* Light text on destructive */
+
+    --border: 233 16% 25%; /* Consistent with muted */
+    --input: 233 16% 25%; /* Consistent with muted */
+    --ring: 156 75% 70%; /* Matches new vibrant primary for emphasis */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-mono font-bold;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+    background-size: 200% 200%;
+    animation: gradient-flow 5s ease infinite;
+  }
+
+  .gradient-bg-1 {
+    @apply bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5;
+    background-size: 200% 200%;
+    animation: gradient-flow 15s ease infinite;
+  }
+
+  .gradient-bg-2 {
+    @apply bg-gradient-to-tr from-accent/5 via-primary/5 to-secondary/5;
+    background-size: 200% 200%;
+    animation: gradient-flow 15s ease infinite reverse;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(to right, 
+      hsl(var(--primary)), 
+      hsl(var(--secondary)), 
+      hsl(var(--accent))
+    );
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold leading-tight;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-muted-foreground max-w-3xl mx-auto;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+}

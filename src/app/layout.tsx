@@ -1,12 +1,12 @@
-
 import type {Metadata} from 'next';
-import './globals.css';
-import { Inter, Space_Grotesk as SpaceGrotesk } from 'next/font/google'
+import '@/styles/globals.css';
+import { Inter, Space_Grotesk as SpaceGrotesk } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context/AuthContext';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { FloatingElements } from '@/components/floating-elements';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -19,7 +19,6 @@ const spaceGrotesk = SpaceGrotesk({
   display: 'swap',
   variable: '--font-space-grotesk',
 })
-
 
 export const metadata: Metadata = {
   title: 'Resifund - Invest in a resilient future',
@@ -41,6 +40,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+            <FloatingElements />
             <div className="flex flex-col min-h-screen">
               <Header />
               <main className="flex-grow">{children}</main>

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useRef, ReactNode } from 'react';
@@ -9,9 +8,10 @@ interface AnimateOnScrollProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  style?: React.CSSProperties;
 }
 
-export function AnimateOnScroll({ children, className, delay = 0 }: AnimateOnScrollProps) {
+export function AnimateOnScroll({ children, className, delay = 0, style }: AnimateOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const entry = useIntersectionObserver(ref, {
     threshold: 0.1,
@@ -27,7 +27,7 @@ export function AnimateOnScroll({ children, className, delay = 0 }: AnimateOnScr
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
         className
       )}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ ...style, transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
